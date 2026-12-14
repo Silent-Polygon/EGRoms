@@ -1,0 +1,2 @@
+body { margin: 0; overflow: hidden; background: black; }
+canvas { display: block; width: 100vw !important; height: 100vh !important; image-rendering: pixelated; outline: none; }

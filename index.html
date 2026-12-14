@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./launcher.css">
+  <title>EGRoms</title>
+</head>
+<body class="starting">
+  <section id="other-window" aria-labelledby="window-title" hidden>
+    <h1 id="window-title"></h1><p id="window-note"></p>
+    <button id="retry-open">Volver a intentar</button>
+  </section>
+  <div id="boot" hidden aria-hidden="true"><div class="brand"><i class="mark"></i>EGRoms</div></div>
+  <header>
+    <div class="brand"><i class="mark"></i>EGRoms</div>
+    <nav id="primary" hidden aria-label="Principal">
+      <span class="shoulder" aria-hidden="true">LB</span>
+      <button data-view="home">Inicio</button>
+      <button data-view="machines">Consolas</button>
+      <button data-view="favorites">Favoritos</button>
+      <button data-view="search" data-icon="search">Buscar</button>
+      <span class="shoulder" aria-hidden="true">RB</span>
+    </nav>
+    <div class="toolbar">
+      <span id="pad-status" role="status">Teclado</span>
+      <button id="open-controls" data-icon="pad" aria-label="Mandos y teclado" title="Mandos y teclado"></button>
+      <button id="settings" data-icon="gear" aria-label="Ajustes" title="Ajustes"></button>
+    </div>
+    <button id="install" class="secondary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      Instalar EGRoms
+    </button>
+  </header>
+  <main>
+    <p data-fullscreen-note role="status"></p>
+    <section id="welcome" hidden>
+      <div class="art"></div>
+      <h1 class="brand"><i class="mark"></i>EGRoms</h1>
+      <h2>Elige tu carpeta de juegos para empezar.</h2>
+      <p>También buscaremos en las subcarpetas.</p>
+    </section>
+    <section id="locations" hidden>
+      <div id="access" hidden><span id="access-text"></span><button id="manage" class="secondary">Carpetas</button></div>
+      <div id="front"></div>
+      <div id="browse" hidden>
+      <div class="library-head">
+        <button class="icon" id="up" data-icon="back" aria-label="Volver"></button>
+        <i id="machine"></i><h1 id="library-name">Biblioteca</h1>
+        <div id="filters">
+        <input id="search" type="search" placeholder="Buscar juego…" aria-label="Buscar juego">
+        <select id="systems" aria-label="Filtrar por consola"></select>
+        <button id="type-pad" class="icon" data-icon="keyboard" title="Teclado en pantalla" aria-label="Teclado en pantalla"></button>
+        <select id="order" aria-label="Orden"><option value="title">A–Z</option><option value="recent">Recientes</option></select>
+        <button id="grid" class="icon" data-icon="grid" aria-label="Cuadrícula"></button><button id="list" class="icon" data-icon="list" aria-label="Lista"></button>
+        </div>
+      </div>
+      <div class="counts"><p id="summary" role="status"></p><label><input type="checkbox" id="playable"> Solo jugables</label>
+      </div>
+      <ul id="games"></ul>
+      <nav id="pages" aria-label="Páginas de juegos" hidden>
+        <button id="previous" class="secondary">Anterior</button>
+        <span id="page"></span>
+        <button id="next" class="secondary">Siguiente</button>
+      </nav>
+      </div>
+    </section>
+    <div id="picker-area">
+    <p id="note" role="status">Preparando los emuladores para jugar sin conexión…</p>
+    <button id="pick" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>
+      <span>Elegir carpeta de juegos</span>
+    </button>
+    <p id="privacy" hidden>Solo lectura · Tus archivos se quedan en este equipo</p>
+    </div>
+    <noscript>Para usar EGRoms necesitas JavaScript.</noscript>
+  </main>
+  <footer>
+    <div id="hints"></div>
+    <span id="offline" role="status">Preparando la copia local…</span>
+    <button class="text" id="help">Ayuda</button>
+  </footer>
+  <dialog id="letters" aria-label="Teclado de búsqueda"><h2>Buscar</h2><output id="word"></output><div id="chars"></div></dialog>
+  <dialog id="instructions" aria-labelledby="help-title">
+    <h2 id="help-title">Usar EGRoms sin conexión</h2>
+    <p>Abre esta página en Chrome y espera a que termine la descarga. Pulsa Instalar EGRoms o elige Instalar página como aplicación en el menú del navegador.</p>
+    <p>Cuando veas «Disponible sin conexión», abre EGRoms desde su icono y elige tu carpeta de juegos. Usa siempre el mismo perfil y dirección. El navegador puede consultar este sitio para actualizar la aplicación.</p>
+    <p>Al abrir se actualiza tu lista. Puedes buscar por nombre o consola y filtrar los juegos disponibles. NES admite archivos .nes y ZIP.</p>
+    <p>Si falta la carátula, verás una captura de tu partida cuando esté disponible. El juego destacado en Inicio siempre da prioridad a la captura.</p>
+    <p>Para PlayStation, conserva el CUE y sus pistas juntos o usa CHD. Un archivo M3U agrupa varios discos. Incluye tu BIOS regional en una carpeta vinculada. Pulsa «Revisar archivos» si falta algo.</p>
+    <p>Los juegos y las BIOS se leen desde la carpeta que elijas en tu dispositivo.</p>
+    <p>En Arcade conserva el nombre original de cada ZIP y deja los archivos compartidos junto al juego. Para añadir crédito y empezar usa Espacio e Intro. El segundo jugador usa 5 y 2. Con mando usa Select y Start.</p>
+    <p>La partida se guarda automáticamente en los juegos compatibles. Pulsa Esc para pausar, guardar un estado manual o salir. Usa Continuar para volver al último punto guardado.</p>
+    <p>En Partidas puedes empezar desde el inicio, exportar una copia o recuperarla. Exporta tus partidas antes de borrar los datos del navegador o cambiar de perfil.</p>
+    <p>Usa la cruceta o la palanca para moverte, A / × para aceptar y B / ○ para volver. LB y RB (L1 y R1) cambian de sección en la barra superior. En una partida conservan sus funciones de juego. Para pausar, centra la palanca izquierda y mantén pulsado L3 un instante sin tocar otros botones.</p>
+    <p>Las copias idénticas detectadas se reúnen en una ficha. Puedes buscarla por cualquiera de sus rutas. Los archivos originales se conservan.</p>
+    <p>Si el navegador mantiene la ventana, usa Pantalla completa. Esc permite salir de ese modo. Los selectores de archivos pueden requerir teclado o ratón.</p>
+    <p>EGRoms 0.10.5 · Uso local y no comercial. Consulta los créditos y licencias en Ajustes → Acerca de.</p>
+    <p>Para actualizar, conéctate a internet y pulsa «Buscar actualizaciones».</p>
+    <p>Si falta un recurso, conéctate a internet y pulsa «Verificar y reparar». Se conservan tus juegos y partidas.</p>
+    <button id="repair" class="secondary">Verificar y reparar</button>
+    <p id="update-result" role="status"></p>
+    <form method="dialog"><button id="update" type="button" class="secondary">Buscar actualizaciones</button><button>Cerrar</button></form>
+  </dialog>
+  <dialog id="progress" aria-labelledby="progress-title">
+    <h2 id="progress-title"></h2>
+    <p id="progress-note" role="status"></p>
+    <p data-protection></p>
+    <div id="progress-actions" hidden>
+      <button id="from-start">Empezar desde el inicio</button>
+      <button id="export-file" class="secondary">Exportar copia</button>
+      <button id="import-copy" class="secondary">Restaurar copia</button>
+      <input type="file" id="import-file" hidden accept=".egsave,.srm,.sav,.mcr">
+      <p>Usa una copia de EGRoms o la memoria del juego (.srm, .sav, .mcr). Al restaurar se conserva la partida anterior.</p>
+      <div id="previous-saves"></div>
+    </div>
+    <button id="progress-close" class="text">Cerrar</button>
+  </dialog>
+  <dialog id="controls" aria-labelledby="controls-title">
+    <div class="control-head">
+      <h2 id="controls-title">Ajustes</h2>
+      <button class="secondary" id="close-controls">Listo</button>
+    </div>
+    <div class="settings-layout">
+    <nav id="tabs" aria-label="Ajustes">
+      <button data-tab="directories" data-icon="folder">Carpetas</button>
+      <button data-tab="mapping" data-icon="pad">Mandos y teclado</button>
+      <button data-tab="sound" data-icon="sound">Sonido</button>
+      <button data-tab="display" data-icon="screen">Pantalla</button>
+      <button data-tab="about" data-icon="info">Acerca de</button>
+    </nav>
+    <div id="panes">
+    <section id="directories" hidden><h3 id="folder-title">Carpetas de juegos</h3><ul id="folders"></ul></section>
+    <section id="sound" hidden><h3>Sonido del launcher</h3>
+      <label for="volume">Volumen de los menús</label>
+      <input id="volume" type="range" min="0" max="100" step="5"><output id="level"></output>
+      <p><label><input id="mute" type="checkbox"> Silenciar el launcher</label></p>
+      <button id="listen">Probar sonido</button><p>El sonido de los juegos se controla por separado.</p>
+    </section>
+    <section id="display" hidden><h3>Pantalla</h3><button data-fullscreen>Pantalla completa</button><p data-fullscreen-note></p>
+      <label><input type="checkbox" id="motion"> Reducir animaciones</label>
+    </section>
+    <section id="about" hidden><h3>EGRoms 0.10.5</h3><p>11 consolas y Arcade · Uso local y no comercial.</p>
+    <h4>Protección de partidas</h4>
+    <p data-protection role="status">Comprobando el almacenamiento local…</p>
+    <button class="secondary" id="protect" hidden>Volver a solicitar protección</button>
+    <p>Antes de borrar los datos del navegador o cambiar de perfil, exporta una copia desde Partidas.</p>
+    <button id="show-help">Ayuda y actualización</button>
+    <details id="credits"><summary>Créditos y licencias</summary><pre id="notices"></pre></details></section>
+    <section id="mapping"><div class="profile"><i id="pad-art"></i>
+    <label for="control-system" hidden>Consola</label>
+    <select id="control-system">
+      <option value="nes">NES</option>
+      <option value="ps1">PlayStation</option>
+    </select>
+    <span id="connection"></span></div><p id="pad-help">Pulsa un botón para detectar tu mando.</p>
+    <details id="vibration">
+      <summary>Vibración del mando</summary>
+      <label><input type="checkbox" id="pulse-menu"> Al iniciar y pausar un juego</label>
+      <label><input type="checkbox" id="pulse-game"> Efectos de juegos compatibles</label>
+      <label><input type="checkbox" id="pulse-pak"> Usar Rumble Pak en Nintendo 64</label>
+      <p>En Nintendo 64, el Rumble Pak sustituye al accesorio de memoria del mando. En PlayStation, los efectos usan DualShock si hay un mando compatible. Los cambios de accesorio se aplican al volver a abrir el juego.</p>
+      <button class="secondary" id="pulse-test">Probar vibración</button>
+      <p id="pulse-note" role="status"></p>
+    </details>
+    <p>Elige una asignación y pulsa la nueva tecla o botón. Esc siempre permite pausar.</p>
+    <div id="binding-tools">
+      <span id="binding-note" role="status"></span>
+      <button id="swap-binding" hidden>Intercambiar</button>
+      <button id="cancel-binding" class="secondary" hidden>Cancelar</button>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Acción</th><th scope="col">Teclado</th><th scope="col">Mando</th></tr></thead>
+      <tbody id="bindings"></tbody>
+    </table>
+    <button id="reset-controls" class="secondary">Restablecer controles</button>
+    </section></div></div>
+  </dialog>
+  <dialog id="session" aria-labelledby="game-title">
+    <div class="bar">
+      <strong id="game-title"></strong>
+      <button id="pause" class="secondary">Pausar · Esc</button>
+      <button id="exit" class="secondary">Salir</button>
+    </div>
+    <div id="screen"></div>
+    <div class="keys" id="keys"></div>
+    <div id="overlay">
+      <section>
+        <div class="pause-head"><h2 id="status" role="status"></h2>
+        <p id="paused-title"></p><p id="detail"></p></div>
+        <div id="pause-actions">
+        <div id="disc-controls" hidden>
+          <label for="disc">Cambiar disco</label>
+          <select id="disc"></select>
+          <p id="disc-status" role="status"></p>
+        </div>
+        <button id="resume">Reanudar</button>
+        <div id="save-controls" hidden>
+          <button id="save-state" class="secondary">Guardar estado</button>
+          <button id="load-state" class="secondary">Cargar estado</button>
+          <button id="retry-save" hidden>Reintentar guardado</button>
+          <button id="rescue" class="secondary" hidden>Exportar progreso actual</button>
+        </div>
+        <div id="pause-options" hidden>
+          <button id="pause-controls" class="secondary">Controles</button>
+          <button class="secondary" data-fullscreen>Pantalla completa</button>
+          <p data-fullscreen-note role="status"></p>
+        </div>
+        </div><button id="back" class="secondary">Volver a la biblioteca</button>
+      </section><div class="pause-hints">Ⓐ Seleccionar　 Ⓑ Reanudar</div>
+    </div>
+  </dialog>
+  <script type="module" src="./start.js"></script>
+</body>
+</html>

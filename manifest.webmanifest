@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "EGRoms",
+  "short_name": "EGRoms",
+  "description": "Tu biblioteca local de juegos retro.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "theme_color": "#101217",
+  "background_color": "#101217",
+  "icons": [
+    { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" }
+  ]
+}
